@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Resell &amp; Hustle Empire</title>
+<style>
+:root{color-scheme:dark;--g:#39ff88;--v:#a64dff;--c:#161628;--c2:#212140;--m:#8a8fb5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#0a0a14;color:#eef;font-family:-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#app{height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column}
+#hud{padding:10px 12px;border-bottom:1px solid #2a2a50;background:#10101f}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#bal{font-size:25px;font-weight:800;color:var(--g);text-shadow:0 0 12px #39ff8866}
+.s{font-size:12px;color:var(--m)}
+.bd{font-size:11px;padding:3px 9px;border-radius:20px;background:#a64dff22;color:#c99bff;border:1px solid #a64dff66}
+#pb{height:6px;background:#2a2a50;border-radius:6px;margin-top:7px;overflow:hidden}
+#pf{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--v))}
+#main{flex:1;overflow-y:auto;padding:12px;overscroll-behavior:contain}
+h2{font-size:17px;margin:2px 0 9px}h3{font-size:14px;color:var(--g);margin:14px 0 8px}
+.k{background:var(--c);border:1px solid #2a2a50;border-radius:14px;padding:11px;margin-bottom:9px;animation:i .25s}
+@keyframes i{from{opacity:0;transform:translateY(8px)}}
+.it{display:flex;gap:10px;align-items:center}.e{font-size:28px;width:44px;height:44px;display:grid;place-items:center;background:var(--c2);border-radius:12px;flex:none}
+.gr{flex:1;min-width:0}.n{font-weight:600;font-size:14px}
+.b{border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;color:#021;background:var(--g);transition:transform .1s;cursor:pointer}
+.b:active{transform:scale(.92)}.b.v{background:var(--v);color:#fff}.b.o{background:none;color:var(--g);border:1px solid var(--g)}.b[disabled]{opacity:.35;pointer-events:none}
+.bs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+input{background:var(--c2);border:1px solid #3a3a66;color:#eef;border-radius:10px;padding:9px;font-size:14px;width:100%}
+.me{border-color:var(--v);box-shadow:0 0 14px #a64dff44}
+#nav{display:flex;background:#10101f;border-top:1px solid #2a2a50}
+#nav button{flex:1;background:none;border:0;color:var(--m);padding:8px 0 6px;font-size:10px;display:flex;flex-direction:column;align-items:center}
+#nav span{font-size:20px}#nav .on{color:var(--g)}
+#t{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;z-index:9}
+.t{background:#1b1b33;border:1px solid var(--v);padding:8px 14px;border-radius:12px;font-size:13px;max-width:92%;animation:t 2.6s forwards}
+.t.g{border-color:var(--g)}.t.x{border-color:#ff4d6d}
+@keyframes t{0%{opacity:0;transform:translateY(-12px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
+</style></head><body>
+<div id="app"><div id="hud">
+<div class="r"><div id="bal">$150</div><div class="bd" id="st"></div></div>
+<div class="r s" style="margin-top:3px"><span id="di">День 1 • 15с</span><span id="rp"></span>
+<span><button class="b o" style="padding:4px 8px" onclick="nd()">⏩ +1 день</button> <button class="b o" style="padding:4px 8px" onclick="rs()">🔄</button></span></div>
+<div id="pb"><div id="pf"></div></div></div>
+<div id="main"></div><div id="nav"></div></div><div id="t"></div>
+<script>
+const $=i=>document.getElementById(i),R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.floor(Math.random()*a.length)],F=n=>'$'+Math.round(n).toLocaleString('ru-RU'),KEY='rhe3',DAY=15000;
+// --- Данные (меняй цены тут) ---
+const JOBS=[['🔍','Legit Check кроссовок',35,0],['📦','Упаковка заказов',60,0],['🏬','Менеджер бутика',120,50]];
+const CATS=['одежда','обувь','техника','часы'];
+const ITEMS=[['🧥','Винтажное худи',120,0],['👟','Nike Dunk',220,1],['👟','Jordan 1',600,1],['⌚','Casio G-Shock',150,3],['📱','iPhone 14',700,2],['🎮','PlayStation 5',420,2],['👕','Supreme Box Logo',450,0],['🎧','AirPods Max',380,2],['⌚','Rolex',3500,3]];
+const DS=[['💍','Умное кольцо'],['🧥','Зипка Y2K'],['📽️','Мини-проектор']],BUD=[100,300,800];
+const PR=[['🏚️','Гараж-склад',2000,4,20],['🏢','Студия',15000,8,120],['🌆','Пентхаус',200000,20,1600]]; // имя, цена, слоты, аренда/день
+const CR=[['🚗','Хэтчбек',2500,5,.1],['🏎️','Спорткар',95000,40,.25],['🚀','Гиперкар',750000,150,.45]]; // цена, репутация, бонус продаж
+const BY=['xX_Hype_Xx','sneakerQueen','DropKing','vintage_vlad','Reseller99','NeonMike','LootLord'];
+const RICH=['Илон М.','Джефф Б.','Бернар А.','Уоррен Б.','Ларри Э.','Марк З.','Билл Г.','Карлос С.','Майк Б.','Стив Б.'];
+const ST=[[0,'Новичок на барахолке'],[10,'Перекуп'],[30,'Хайпбист'],[60,'Бизнесмен'],[120,'Магнат'],[300,'Владелец империи']];
+let S,tab=0,tm=0,cd={},db=null,me=null,OM=[],LB=[];
+const E=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Боты: у каждого свои вкусы (likes — категории) и жадность (max — макс. цена от рыночной)
+const BOTS=BY.map(n=>({n,likes:[Math.floor(Math.random()*4),Math.floor(Math.random()*4)],max:R(.85,1.2)}));
+function ng(){S={sat:[0,0,0,0],nick:'Игрок'+Math.floor(R(100,999)),m:150,rep:0,d:1,inv:[],dr:[],ord:[],pr:[],cr:[],br:null,u:1,rich:RICH.map(n=>({n,w:Math.round(R(20000,3e6))}))};gen()}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}pub()}
+function ld(){try{const d=localStorage.getItem(KEY);if(d){S=JSON.parse(d);S.sat=S.sat||[0,0,0,0];S.nick=S.nick||'Игрок'+Math.floor(R(100,999));return 1}}catch(e){}}
+let AC;function bp(f,d){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+function T(m,k){const e=document.createElement('div');e.className='t '+(k||'');e.textContent=m;$('t').appendChild(e);setTimeout(()=>e.remove(),2700);bp(k=='x'?200:k=='g'?800:500,.12)}
+const cap=()=>4+S.pr.reduce((s,i)=>s+PR[i][3],0),spd=()=>S.cr.reduce((s,i)=>s+CR[i][4],0),nw=()=>S.m+S.pr.reduce((s,i)=>s+PR[i][2],0)+S.cr.reduce((s,i)=>s+CR[i][2],0);
+function gen(){S.dr=[];for(let i=0;i<4;i++){const it=P(ITEMS),real=Math.round(it[2]*R(.8,1.2));S.dr.push({id:S.u++,it,real,ask:Math.round(real*R(.6,1.1)),tr:0})}}
+// Балансировка: ботов приходит 2 + число машин; бот берёт только вещи любимой категории,
+// если цена не выше его лимита (лимит падает при насыщении категории) и не подозрительно низкая
+async function bots(){const k=2+S.cr.length,v=BOTS.slice().sort(()=>Math.random()-.5).slice(0,k);
+for(const b of v){const c=S.inv.filter(x=>x.l&&b.likes.includes(x.it[3])&&x.l<=x.real*(b.max-S.sat[x.it[3]]*.06)&&x.l>=x.real*.6);if(!c.length)continue;const x=P(c);
+if(x.o&&db){try{const r=db.doc('market/'+me+'_'+x.id),s=await r.get();if(!s.exists)continue;await r.delete()}catch(e){}}
+if(!S.inv.includes(x))continue;S.m+=x.l;S.rep++;S.sat[x.it[3]]++;S.inv=S.inv.filter(y=>y!==x);T('💸 '+b.n+' купил '+x.it[1]+' за '+F(x.l),'g')}
+sv();rd()}
+// --- Новый день ---
+function nd(){tm=0;S.d++;let inc=0;S.pr.forEach(i=>inc+=PR[i][4]);if(S.br)inc+=80+S.br.s*50;
+if(inc){S.m+=inc;T('🏠 Доход за день: +'+F(inc),'g')}
+const o=S.ord;S.ord=[];o.forEach(x=>{if(Math.random()<.55){const p=x.b*R(1.8,2.5);S.m+=p;S.rep+=2;T('🔥 '+x.n+': залёт! +'+F(p),'g')}else T('😕 '+x.n+': провал, вложения потеряны','x')});
+S.sat=S.sat.map(v=>v*.5);bots();
+gen();S.rich.forEach(r=>r.w=Math.round(r.w*(1+R(.005,.03))));T('☀️ День '+S.d);sv();rd()}
+// --- Действия ---
+function job(i){if(cd[i]>Date.now())return;const j=JOBS[i];if(S.rep<j[3])return;cd[i]=Date.now()+5000;S.m+=j[2];S.rep++;T('💼 '+j[1]+': +'+F(j[2]),'g');setTimeout(()=>{if(tab==0)rd()},5100);sv();rd()}
+function buy(id){const d=S.dr.find(x=>x.id==id);if(S.inv.length>=cap())return T('Нет места в инвентаре','x');if(S.m<d.ask)return T('Не хватает денег','x');S.m-=d.ask;S.inv.push({id:d.id,it:d.it,real:d.real,paid:d.ask,l:0});S.dr=S.dr.filter(x=>x!==d);T('Куплено: '+d.it[1],'g');sv();rd()}
+function hag(id){const d=S.dr.find(x=>x.id==id);d.tr=1;if(Math.random()<.5){d.ask=Math.round(d.ask*.85);T('Торг удался: -15%','g')}else T('Продавец не уступил','x');sv();rd()}
+function lst(id){const v=parseInt($('p'+id).value);if(!v)return T('Введи цену','x');const x=S.inv.find(x=>x.id==id);x.l=v;x.o=0;T('Выставлено за '+F(v));sv();rd();
+if(db)db.doc('market/'+me+'_'+id).set({s:me,sn:S.nick,e:x.it[0],n:x.it[1],c:x.it[3],p:v,r:x.real,i:id}).then(()=>{x.o=1;sv()}).catch(()=>{})}
+function unl(id){const x=S.inv.find(x=>x.id==id);x.l=0;x.o=0;if(db)db.doc('market/'+me+'_'+id).delete().catch(()=>{});sv();rd()}
+async function obuy(did){const d=OM.find(x=>x.id==did);if(!d)return;if(S.inv.length>=cap())return T('Нет места в инвентаре','x');if(S.m<d.p)return T('Не хватает денег','x');
+try{const r=db.doc('market/'+did),s=await r.get();if(!s.exists){T('Уже продано','x');return}await r.delete();
+S.m-=d.p;S.inv.push({id:S.u++,it:ITEMS.find(i=>i[1]==d.n)||[d.e,d.n,d.r,d.c],real:d.r,paid:d.p,l:0});
+await db.collection('sales').add({to:d.s,amt:d.p,i:d.i,b:S.nick,n:d.n});T('🌐 Куплено у '+d.sn+': '+d.n,'g');sv();rd()}catch(e){T('Ошибка онлайна','x')}}
+function ad(i,b){if(S.m<b)return T('Не хватает денег','x');S.m-=b;S.ord.push({n:DS[i][1],b});T('📣 Реклама запущена, результат завтра');sv();rd()}
+function ob(){const n=$('bn').value.trim();if(!n)return T('Введи название','x');if(S.m<5000)return T('Нужно $5 000','x');S.m-=5000;S.br={n,s:0};S.rep+=10;T('👕 Бренд '+n+' открыт!','g');sv();rd()}
+function hire(){if(S.br.s>=10)return T('Максимум 10','x');if(S.m<500)return T('Не хватает денег','x');S.m-=500;S.br.s++;T('Сотрудник нанят','g');sv();rd()}
+function bp2(k,i){const a=k?CR:PR,x=a[i];if(S.m<x[2])return T('Не хватает денег','x');S.m-=x[2];(k?S.cr:S.pr).push(i);S.rep+=k?x[3]:5;T('Куплено: '+x[1],'g');sv();rd()}
+function rs(){if(confirm('Сбросить прогресс?')){ng();sv();tab=0;rd()}}
+// --- Вкладки ---
+const TB=[['💼','Работа'],['👟','Ресейл'],['📦','Бизнес'],['🏎️','Активы'],['🏆','Топ']];
+function v0(){return'<h2>💼 Подработка</h2>'+JOBS.map((j,i)=>{const lk=S.rep<j[3],w=cd[i]>Date.now();return`<div class="k"><div class="it"><div class="e">${j[0]}</div><div class="gr"><div class="n">${j[1]}</div><div class="s">+${F(j[2])} ${lk?'· 🔒 нужно ⭐'+j[3]:w?'· ⏳ кулдаун 5с':''}</div></div><button class="b" ${lk||w?'disabled':''} onclick="job(${i})">Работать</button></div></div>`}).join('')}
+function v1(){let h='<h2>🛍 Барахолка NPC</h2>'+S.dr.map(d=>`<div class="k"><div class="it"><div class="e">${d.it[0]}</div><div class="gr"><div class="n">${d.it[1]}</div><div class="s">Цена: <b style="color:var(--g)">${F(d.ask)}</b> · рыночная: ???</div></div></div><div class="bs"><button class="b" onclick="buy(${d.id})">Купить</button><button class="b o" ${d.tr?'disabled':''} onclick="hag(${d.id})">Торг -15%</button></div></div>`).join('')||'<div class="k s">Пусто</div>';
+h+=`<h3>🎒 Инвентарь ${S.inv.length}/${cap()} и Маркет</h3>`;
+h+=S.inv.length?'':'';
+let oh='<h3>🌐 Онлайн-маркет игроков</h3>';
+if(!db)oh+='<div class="k s">Офлайн: онлайн доступен, если открыть игру под аккаунтом Claude с правом записи.</div>';
+else{const o=OM.filter(x=>x.s!=me);oh+=o.map(d=>`<div class="k"><div class="it"><div class="e">${E(d.e)}</div><div class="gr"><div class="n">${E(d.n)}</div><div class="s">Продаёт ${E(d.sn)} · <b style="color:var(--g)">${F(+d.p)}</b> · рыночная ???</div></div><button class="b v" onclick="obuy('${E(d.id)}')">Купить</button></div></div>`).join('')||'<div class="k s">Пока никто не выставил вещи. Выстави свои!</div>'}
+h=h.replace('<h3>🎒',oh+'<h3>🎒');
+return h+(S.inv.map(x=>`<div class="k"><div class="it"><div class="e">${x.it[0]}</div><div class="gr"><div class="n">${x.it[1]}</div><div class="s">Рынок ~${F(x.real)} · куплено ${F(x.paid)}</div></div></div>${x.l?`<div class="bs"><span class="s">На маркете${x.o?' 🌐':''}: ${F(x.l)} · спрос: ${CATS[x.it[3]]}</span><button class="b o" onclick="unl(${x.id})">Снять</button></div>`:`<div class="bs"><input id="p${x.id}" type="number" inputmode="numeric" value="${Math.round(x.real*1.1)}" style="flex:1;width:auto"><button class="b v" onclick="lst(${x.id})">Выставить</button></div>`}</div>`).join('')||'<div class="k s">Инвентарь пуст</div>')}
+function v2(){let h='<h2>📦 Дропшиппинг</h2><div class="s" style="margin-bottom:8px">Результат через 1 день: x1.8–2.5 или провал</div>'+DS.map((p,i)=>`<div class="k"><div class="it"><div class="e">${p[0]}</div><div class="gr"><div class="n">${p[1]}</div><div class="s">Бюджет рекламы:</div></div></div><div class="bs">${BUD.map(b=>`<button class="b o" onclick="ad(${i},${b})">${F(b)}</button>`).join('')}</div></div>`).join('');
+if(S.ord.length)h+='<h3>⏳ В пути</h3>'+S.ord.map(o=>`<div class="k s">${o.n} · ${F(o.b)}</div>`).join('');
+h+='<h3>👕 Свой бренд одежды</h3>';
+return h+(S.br?`<div class="k me"><div class="n">${S.br.n}</div><div class="s">Сотрудники ${S.br.s}/10 · доход ${F(80+S.br.s*50)}/день</div><div class="bs"><button class="b" onclick="hire()">Нанять за $500</button></div></div>`:`<div class="k"><div class="s" style="margin-bottom:8px">Открытие $5 000, стабильный доход каждый день</div><input id="bn" placeholder="Название бренда" maxlength="20"><div class="bs"><button class="b v" ${S.m<5000?'disabled':''} onclick="ob()">Открыть бренд</button></div></div>`)}
+function v3(){const c=(a,k,t)=>a.map((x,i)=>{const o=(k?S.cr:S.pr).includes(i);return`<div class="k ${o?'me':''}"><div class="it"><div class="e">${x[0]}</div><div class="gr"><div class="n">${x[1]}</div><div class="s">${k?'+⭐'+x[3]+' · скорость продаж +'+x[4]*100+'%':'+'+x[3]+' слотов · аренда '+F(x[4])+'/день'}</div></div><button class="b ${k?'v':''}" ${o||S.m<x[2]?'disabled':''} onclick="bp2(${k},${i})">${o?'Куплено':F(x[2])}</button></div></div>`}).join('');return'<h2>🏠 Недвижимость</h2>'+c(PR,0)+'<h3>🚗 Машины</h3>'+c(CR,1)}
+function v4(){const a=S.rich.concat(LB.filter(x=>x.id!=me).map(x=>({n:'🌐 '+x.n,w:x.w})),[{n:'🫵 '+S.nick,w:nw(),me:1}]).sort((x,y)=>y.w-x.w),p=a.findIndex(x=>x.me)+1;return`<h2>🏆 Forbes</h2><div class="s" style="margin-bottom:8px">${db?'🌐 Онлайн-игроков: '+LB.length:'Офлайн-режим'} · ник: <input id="nk" value="${E(S.nick)}" maxlength="14" onchange="S.nick=this.value.trim()||S.nick;sv();rd()" style="width:130px;padding:4px"><br>Твоё место: <b style="color:var(--v)">#${p}</b> · капитал ${F(nw())}</div>`+a.map((r,i)=>`<div class="k ${r.me?'me':''}"><div class="r"><div class="n">#${i+1} ${r.n}</div><b style="color:var(--g)">${F(r.w)}</b></div></div>`).join('')}
+function rd(){$('bal').textContent=F(S.m);let s=ST[0][1];ST.forEach(x=>{if(S.rep>=x[0])s=x[1]});$('st').textContent=s;$('rp').textContent='⭐ '+Math.floor(S.rep);
+$('nav').innerHTML=TB.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};rd()"><span>${t[0]}</span>${t[1]}</button>`).join('');
+const v={};document.querySelectorAll('#main input').forEach(e=>v[e.id]=e.value);
+$('main').innerHTML=[v0,v1,v2,v3,v4][tab]();for(const k in v){const e=$(k);if(e)e.value=v[k]}}
+// --- Онлайн ---
+let pt=0;function pub(){if(!db||Date.now()-pt<4000)return;pt=Date.now();db.doc('players/'+me).set({n:S.nick,w:Math.round(nw()),t:Date.now()}).catch(()=>{})}
+async function onl(){try{const u=await claude.use('user'),d=await claude.use('db');if(!u||!d)return;me=await u.id();if(!me)return;db=d;
+db.collection('market').onSnapshot(q=>{OM=q.docs.map(x=>Object.assign({id:x.id},x.data()));if(tab==1)rd()},()=>{});
+db.collection('players').onSnapshot(q=>{LB=q.docs.map(x=>Object.assign({id:x.id},x.data()));if(tab==4)rd()},()=>{});
+db.collection('sales').where('to','==',me).onSnapshot(q=>{q.docChanges().forEach(c=>{if(c.type!='added')return;const a=c.doc.data();S.m+=a.amt;S.rep++;S.inv=S.inv.filter(x=>x.id!=a.i);T('🌐 '+a.b+' купил '+a.n+' за '+F(a.amt),'g');c.doc.ref&&0;db.doc('sales/'+c.doc.id).delete().catch(()=>{});sv();rd()})},()=>{});
+pub();rd()}catch(e){db=null}}
+// --- Старт и авто-время ---
+if(!ld())ng();rd();if(window.claude&&claude.use)onl();
+let last=Date.now();
+setInterval(()=>{const n=Date.now();tm+=n-last;last=n;if(tm>=DAY)nd();$('pf').style.width=(tm/DAY*100)+'%';$('di').textContent='День '+S.d+' • '+Math.ceil((DAY-tm)/1000)+'с'},250);
+</script></body></html>
